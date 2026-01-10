@@ -4,6 +4,7 @@ import {
   LinkItem,
   NavigationMenu,
 } from '@/components/molecules/menu/navigation-menu'
+import { MobileMenu } from '@/components/molecules/menu/mobile-menu'
 import Image from 'next/image'
 
 export interface MainHeaderProps {
@@ -33,10 +34,20 @@ const MainHeader = ({
           height={42}
           className="border"
         />
-        <NavigationMenu links={links} />
+        <div className="hidden md:flex">
+          <NavigationMenu links={links} />
+        </div>
       </div>
 
-      <div className="space-x-4">
+      <MobileMenu
+        links={links}
+        contactText={contactText}
+        contactUrl={contactUrl}
+        ctaText={ctaText}
+        ctaUrl={ctaUrl}
+      />
+
+      <div className="hidden space-x-4 md:flex">
         <Button variant="ghost" className="rounded-full" asChild>
           <Link href={contactUrl}>{contactText}</Link>
         </Button>
